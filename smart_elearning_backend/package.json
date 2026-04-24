@@ -1,0 +1,37 @@
+{
+  "name": "smart-elearning-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Smart E-Learning App with authentication, course management, and role-based access control",
+  "main": "server.js",
+  "scripts": {
+    "create:study-material-collection": "node scripts/create-study-material-collection.js",
+    "create:storage-bucket": "node scripts/create-storage-bucket.js",
+    "delete:all-courses": "node scripts/delete-all-courses.js",
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "elearning",
+    "education",
+    "api",
+    "nodejs",
+    "express",
+    "mongodb",
+    "jwt"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@google-cloud/storage": "^7.19.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "firebase-admin": "^11.11.1",
+    "mongoose": "^8.23.0",
+    "openai": "^6.33.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

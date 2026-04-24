@@ -1,0 +1,28 @@
+// This init script patches flutter_inappwebview manifest processing
+gradle.projectsEvaluated {
+    rootProject.allprojects { project ->
+        // Use a custom task to fix manifests during build
+        project.tasks.whenTaskAdded { task ->
+            if (task.name == 'processDebugManifest' || task.name == 'processReleaseManifest') {
+                task.doFirst {
+                    try {
+                        def manifestPath = new File("${project.buildDir}/intermediates/merged_manifests/${task.name.replace('process', '').replace('Manifest', '').toLowerCase()}/AndroidManifest.xml")
+                        if (!manifestPath.exists()) {
+                            manifestPath = new File("${project.buildDir}/intermediates/manifests/full/debug/AndroidManifest.xml")
+                        }
+                        if (manifestPath.exists()) {
+                            String content = manifestPath.text
+                            if (content.contains('package="com.pichillilorenzo.flutter_inappwebview"')) {
+                                content = content.replaceAll(/package="com\.pichillilorenzo\.flutter_inappwebview"\s*/, '')
+                                manifestPath.text = content
+                                println "✓ Removed flutter_inappwebview package attribute from ${manifestPath.absolutePath}"
+                            }
+                        }
+                    } catch (Exception e) {
+                        println "⚠️ Could not patch manifest: ${e.message}"
+                    }
+                }
+            }
+        }
+    }
+}
